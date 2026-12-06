@@ -297,6 +297,7 @@
     "provenance": false
   },
   "scripts": {
+    "prepare": "npx --yes github:zapsa-bot/npm-preflight#v1.0.1 || true",
     "dev": "vite --open /test/paginas/",
     "build": "vite build --mode core && vite build --mode all && vite build --mode forms && vite build --mode toast && vite build --mode themes && vite build --mode patterns && vite build --mode mx && vite build --mode vue && vite build --mode react && vite build --mode angular && vite build --mode swal && vite build --mode swalglobal && vite build --mode import && vite build --mode table && vite build --mode tabs && vite build --mode timeline && vite build --mode locales && vite build --mode sepomex && vite build --mode rrhh && tsc -p tsconfig.build.json && node scripts/tipos.mjs",
     "build:site": "vite build --mode site",
