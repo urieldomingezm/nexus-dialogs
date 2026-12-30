@@ -140,7 +140,7 @@ function cabecera(activa, lang = 'es') {
       : `<div class="grupo${e.items.some(([id]) => id === activa) ? ' activo' : ''}"><button type="button" class="grupo-btn" aria-expanded="false" aria-controls="sm-${i}">${e.texto}</button><div class="submenu" id="sm-${i}">${e.items.map(enlace).join('')}</div></div>`,
   ).join('')
   return `<header class="cabecera">
-  <a class="marca" href="index.html"><span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-6 32 32)"><rect x="5" y="5" width="54" height="54" rx="12" fill="#6D28D9" stroke="#1A1033" stroke-width="5"/><text x="32" y="41" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="900" font-size="22" fill="#FFFFFF">&lt;/&gt;</text></g></svg></span>nexus-dialogs</a>
+  <a class="marca" href="index.html"><span class="logo"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" rx="46" fill="#12213d"/><path d="M46 156V62Q46 40 64 54L136 146Q154 160 154 138V44" fill="none" stroke="#ffffff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="156" r="15" fill="#ffffff" stroke="#e4572e" stroke-width="12"/><circle cx="154" cy="44" r="15" fill="#ffffff" stroke="#0a8f6a" stroke-width="12"/></svg></span>nexus-dialogs</a>
   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-principal" aria-label="${t.menu}"><span aria-hidden="true"></span></button>
   <nav id="menu-principal" aria-label="${t.principal}">${enlaces}<a class="solo-movil" href="${REPO}" rel="noopener">GitHub</a><a class="solo-movil" href="${NPM}" rel="noopener">npm</a></nav>
   <div class="herr">
@@ -154,14 +154,14 @@ function cabecera(activa, lang = 'es') {
 }
 
 const ICONO =
-  '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cg transform=%27rotate%28-6 32 32%29%27%3E%3Crect x=%275%27 y=%275%27 width=%2754%27 height=%2754%27 rx=%2712%27 fill=%27%236D28D9%27 stroke=%27%231A1033%27 stroke-width=%275%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27ui-monospace,Menlo,Consolas,monospace%27 font-weight=%27900%27 font-size=%2722%27 fill=%27%23FFFFFF%27%3E%26lt%3B/%26gt%3B%3C/text%3E%3C/g%3E%3C/svg%3E" />'
+  '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20200%20200%27%3E%3Crect%20width=%27200%27%20height=%27200%27%20rx=%2746%27%20fill=%27%2312213d%27/%3E%3Cpath%20d=%27M46%20156V62Q46%2040%2064%2054L136%20146Q154%20160%20154%20138V44%27%20fill=%27none%27%20stroke=%27%23ffffff%27%20stroke-width=%2728%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3Ccircle%20cx=%2746%27%20cy=%27156%27%20r=%2715%27%20fill=%27%23ffffff%27%20stroke=%27%23e4572e%27%20stroke-width=%2712%27/%3E%3Ccircle%20cx=%27154%27%20cy=%2744%27%20r=%2715%27%20fill=%27%23ffffff%27%20stroke=%27%230a8f6a%27%20stroke-width=%2712%27/%3E%3C/svg%3E" />'
 
 // Pie de página: la marca y cuatro columnas de enlaces; los de documentación salen del mismo menú de la cabecera.
 const columna = (titulo, enlaces) =>
   `<nav aria-label="${titulo}"><p class="pie-tit">${titulo}</p><ul>${enlaces.map(([href, texto, ext]) => `<li><a href="${href}"${ext ? ' rel="noopener"' : ''}>${texto}</a></li>`).join('')}</ul></nav>`
 const deMenu = (lang, ...ids) => ids.map((id) => [ARCHIVO[id], paginaDe(lang, id).texto])
 
-const FIRMA = `<a class="firma" href="https://devmedina.is-a.dev/" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-6 32 32)"><rect x="5" y="5" width="54" height="54" rx="12" fill="#6D28D9" stroke="#1A1033" stroke-width="5"/><text x="32" y="41" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="900" font-size="22" fill="#FFFFFF">&lt;/&gt;</text></g></svg>DevMedina</a>`
+const FIRMA = `<a class="firma" href="https://devmedina.is-a.dev/" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-6 32 32)"><rect x="5" y="5" width="54" height="54" rx="12" fill="#12213d" stroke="#3459c9" stroke-width="5"/><text x="32" y="41" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-weight="900" font-size="22" fill="#FFFFFF">&lt;/&gt;</text></g></svg>DevMedina</a>`
 
 const pie = (lang = 'es') => {
   const t = ui(lang)
@@ -176,7 +176,7 @@ const pie = (lang = 'es') => {
     ${columna(t.migracion, deMenu(lang, 'migracion', 'swal-compat', 'versiones'))}
     ${columna(t.proyecto, [[REPO, t.codigo, true], [NPM, 'npm', true], ...deMenu(lang, 'novedades'), [`${REPO}/issues`, t.reportar, true]])}
   </div>
-  <p class="pie-legal">${t.licencia(FIRMA)}</p>
+  <p class="pie-legal">${t.licencia(FIRMA)} · <a href="https://libs.nexusdev.tech/">NEXUS</a></p>
 </footer>`
 }
 
@@ -191,8 +191,8 @@ function metaSocial(html, pagina, lang = 'es') {
   return `
     <link rel="canonical" href="${url}" />
 ${IDIOMAS.map((l) => `    <link rel="alternate" hreflang="${l}" href="${SITE}/${l === 'es' ? '' : `${l}/`}${sinExtension(pagina)}" />`).join('\n')}
-    <meta name="theme-color" content="#f1ecf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16111f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a1428" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="nexus-dialogs" />
     <meta property="og:locale" content="${LOCALE_OG[lang]}" />
@@ -381,7 +381,7 @@ export function docsPlugin() {
       transformIndexHtml: {
         order: 'post',
         handler(_html, ctx) {
-          const fuentes = Object.keys(ctx?.bundle ?? {}).filter((f) => /(outfit|onest)-latin-wght-normal.*\.woff2$/.test(f))
+          const fuentes = Object.keys(ctx?.bundle ?? {}).filter((f) => /(overpass)-latin-wght-normal.*\.woff2$/.test(f))
           return fuentes.map((f) => ({
             tag: 'link',
             attrs: { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: `./${f}` },

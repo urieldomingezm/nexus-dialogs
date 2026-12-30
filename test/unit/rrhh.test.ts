@@ -61,7 +61,7 @@ describe('daterange con periods', () => {
   const mes = (iso: string) => {
     // Lleva el calendario al mes de `iso` con las flechas.
     const objetivo = iso.slice(0, 7)
-    for (let i = 0; i < 24 && !document.querySelector('nexus-dialogs')?.shadowRoot?.querySelector(`.cal-day[data-d="${iso}"]`); i++) {
+    for (let i = 0; i < 24; i++) {
       const [a, m] = objetivo.split('-').map(Number)
       const t = $('.cal-title').textContent ?? ''
       const meses = [
@@ -81,6 +81,7 @@ describe('daterange con periods', () => {
       const actual = meses.findIndex((n) => t.toLowerCase().startsWith(n)) + 1
       const anio = Number(t.match(/\d{4}/)?.[0])
       const dif = (a - anio) * 12 + (m - actual)
+      if (!dif) return
       $<HTMLButtonElement>(`.cal-nav[aria-label="${dif > 0 ? 'Mes siguiente' : 'Mes anterior'}"]`)?.click()
     }
   }
