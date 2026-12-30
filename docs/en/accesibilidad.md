@@ -35,7 +35,7 @@ axe, the accessibility tree and the keyboard tests do not replace a person using
 
 ### Manual test script
 
-Do these walkthroughs with each combination in the results table and note what happens. Use the [test page](https://github.com/urieldomingezm/nexus-dialogs/tree/main/test/paginas) (`npm run dev`, then `/test/paginas/`) or the [site examples](https://urieldomingezm.github.io/nexus-dialogs/en/ejemplos.html).
+Do these walkthroughs with each combination in the results table and note what happens. Use the [test page](https://github.com/urieldomingezm/nexus-dialogs/tree/main/test/paginas) (`npm run dev`, then `/test/paginas/`) or the [site examples](https://dialogs.nexusdev.tech/en/ejemplos.html).
 
 1. **Alert** (`dialog.alert`): when opened it is announced as a dialog, with its title and text. On closing, focus returns to the button that opened it.
 2. **Danger confirmation** (`confirmDelete`): focus starts on "Cancel" and the text of what is about to be deleted is announced.

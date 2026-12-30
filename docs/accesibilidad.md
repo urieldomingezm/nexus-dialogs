@@ -35,7 +35,7 @@ axe, el árbol de accesibilidad y las pruebas de teclado no sustituyen a una per
 
 ### Guion de prueba manual
 
-Haz estos recorridos con cada combinación de la tabla de resultados y anota lo que ocurre. Usa la [página de pruebas](https://github.com/urieldomingezm/nexus-dialogs/tree/main/test/paginas) (`npm run dev`, luego `/test/paginas/`) o los [ejemplos del sitio](https://urieldomingezm.github.io/nexus-dialogs/ejemplos.html).
+Haz estos recorridos con cada combinación de la tabla de resultados y anota lo que ocurre. Usa la [página de pruebas](https://github.com/urieldomingezm/nexus-dialogs/tree/main/test/paginas) (`npm run dev`, luego `/test/paginas/`) o los [ejemplos del sitio](https://dialogs.nexusdev.tech/ejemplos.html).
 
 1. **Alerta** (`dialog.alert`): al abrirse se anuncia como diálogo, con su título y su texto. Al cerrarla el foco vuelve al botón que la abrió.
 2. **Confirmación de peligro** (`confirmDelete`): el foco empieza en «Cancelar» y se anuncia el texto de lo que se va a borrar.

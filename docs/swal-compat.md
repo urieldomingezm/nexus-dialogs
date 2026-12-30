@@ -111,4 +111,4 @@ Sin equivalente: `Swal.version`.
 - **`html` en cadena**: sale como texto por omisión (desde la 0.5.0); ver `docs/seguridad.md`.
 - **Idioma**: los textos por omisión siguen el idioma configurado.
 
-Guía de migración con ejemplos que se ejecutan: [migracion.html](https://urieldomingezm.github.io/nexus-dialogs/migracion.html).
+Guía de migración con ejemplos que se ejecutan: [migracion.html](https://dialogs.nexusdev.tech/migracion.html).

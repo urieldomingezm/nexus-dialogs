@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Las pruebas automáticas no sustituyen a una persona con un lector de pantalla. Con tu reporte se llena la tabla de resultados de [Accesibilidad](https://urieldomingezm.github.io/nexus-dialogs/accesibilidad.html).
+        Las pruebas automáticas no sustituyen a una persona con un lector de pantalla. Con tu reporte se llena la tabla de resultados de [Accesibilidad](https://dialogs.nexusdev.tech/accesibilidad.html).
         El guion de siete recorridos está en esa misma página. Si encontraste un problema, descríbelo abajo: los de accesibilidad tienen prioridad.
   - type: input
     id: version

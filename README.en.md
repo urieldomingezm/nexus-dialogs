@@ -24,9 +24,9 @@ Alert libraries solve the “Are you sure?” and little else. An HR or accounti
 - **Safe by default**: texts are always inserted as text; only the `html` string is interpreted and it can be filtered with `configure({ sanitize })`; by default (`strictHtml`) it is shown as text when there is no filter. It works with a strict CSP and Trusted Types, and the exported CSV does not allow formula injection. Details in [`docs/en/seguridad.md`](docs/en/seguridad.md).
 - **In tiers**: a ~10 KB core, advanced UI, business and integrations, each in its own subpath; what you don’t import is not downloaded. What each part weighs and what is still unvalidated: [`docs/en/arquitectura.md`](docs/en/arquitectura.md).
 
-> **Status**: version 1.0, with semantic versioning: only a major version breaks the public API ([what counts as breaking](https://urieldomingezm.github.io/nexus-dialogs/en/soporte#versions)). Tested in Chromium, Firefox and WebKit with unit, edge-case and accessibility (axe) tests. Validation with screen readers and in production applications is still pending (today there is one unnamed internal case and no public external one). Limitations, browsers, versioning and coverage: [`docs/en/limitaciones.md`](docs/en/limitaciones.md). What each function returns: [`docs/en/contratos.md`](docs/en/contratos.md). SweetAlert2 compatibility parameter by parameter: [`docs/en/swal-compat.md`](docs/en/swal-compat.md). Using it outside Nexus? [Tell us how it went](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=adopcion.yml): today that is what it needs most to back it up.
+> **Status**: version 1.0, with semantic versioning: only a major version breaks the public API ([what counts as breaking](https://dialogs.nexusdev.tech/en/soporte#versions)). Tested in Chromium, Firefox and WebKit with unit, edge-case and accessibility (axe) tests. Validation with screen readers and in production applications is still pending (today there is one unnamed internal case and no public external one). Limitations, browsers, versioning and coverage: [`docs/en/limitaciones.md`](docs/en/limitaciones.md). What each function returns: [`docs/en/contratos.md`](docs/en/contratos.md). SweetAlert2 compatibility parameter by parameter: [`docs/en/swal-compat.md`](docs/en/swal-compat.md). Using it outside Nexus? [Tell us how it went](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=adopcion.yml): today that is what it needs most to back it up.
 
-> **Just arrived?** Start with [Getting started](https://urieldomingezm.github.io/nexus-dialogs/en/primeros-pasos.html): five minutes to install and open your first dialog. This guide is the full reference; you don’t need to read it straight through.
+> **Just arrived?** Start with [Getting started](https://dialogs.nexusdev.tech/en/primeros-pasos.html): five minutes to install and open your first dialog. This guide is the full reference; you don’t need to read it straight through.
 
 ## Index
 
@@ -392,7 +392,7 @@ This build has no `import`, so global configuration is done with `Swal.configure
 - `theme` understands `light`, `dark` and `auto`; `target` mounts the dialog in that element but it is still modal; `reverseButtons: true` puts Confirm first; `template` does not accept `<swal-function-param>`.
 - No equivalent: `Swal.version`, `topLayer`, `showClass`/`hideClass` and `animation` (motion comes from the theme and respects “reduce motion”).
 
-When you have time, move to the native API (`dialog.confirm`, recipes): it is shorter and has more precise types. The site has a [migration guide](https://urieldomingezm.github.io/nexus-dialogs/en/migracion.html) with before-and-after examples you can run, equivalences and a checklist.
+When you have time, move to the native API (`dialog.confirm`, recipes): it is shorter and has more precise types. The site has a [migration guide](https://dialogs.nexusdev.tech/en/migracion.html) with before-and-after examples you can run, equivalences and a checklist.
 
 ## 4. Button standard
 
@@ -1011,7 +1011,7 @@ registerLanguage('pt', pt)
 configure({ lang: 'pt' })            // or { lang: pageLanguage() } to follow <html lang>
 ```
 
-Details, plugins (`use`) and your own field types (`registerField`): [Plugins and languages](https://urieldomingezm.github.io/nexus-dialogs/en/plugins.html).
+Details, plugins (`use`) and your own field types (`registerField`): [Plugins and languages](https://dialogs.nexusdev.tech/en/plugins.html).
 
 ### Right to left (RTL)
 
@@ -1051,11 +1051,11 @@ The full public API, generated from the types, is in [`api/nexus-dialogs.api.md`
 
 ## 13. Compatibility
 
-- Current browsers: Chrome/Edge 111+, Firefox 113+, Safari 16.4+ (it uses modal `<dialog>` and `color-mix()`). Tested in Chromium, Firefox and WebKit. Feature by feature, what happens if one is missing, and the versioning and support policy: [Support](https://urieldomingezm.github.io/nexus-dialogs/en/soporte.html). How to upgrade without surprises: [Versioning and migrations](https://urieldomingezm.github.io/nexus-dialogs/en/versiones.html).
+- Current browsers: Chrome/Edge 111+, Firefox 113+, Safari 16.4+ (it uses modal `<dialog>` and `color-mix()`). Tested in Chromium, Firefox and WebKit. Feature by feature, what happens if one is missing, and the versioning and support policy: [Support](https://dialogs.nexusdev.tech/en/soporte.html). How to upgrade without surprises: [Versioning and migrations](https://dialogs.nexusdev.tech/en/versiones.html).
 - **nexus-tours**: the dialogs are real `<dialog open>`, so tours detect them and can explain what is inside.
 - Bootstrap, Tailwind, SweetAlert2: no `z-index` or CSS clashes. To migrate from SweetAlert2, see [Coming from SweetAlert2?](#coming-from-sweetalert2).
 - Security: [`docs/en/seguridad.md`](docs/en/seguridad.md). To report a vulnerability, [`SECURITY.md`](SECURITY.md).
-- Vue 3.3+ with `nexus-dialogs/vue`. React 18+ with `nexus-dialogs/react`. Angular 16+ with `nexus-dialogs/angular`. CI installs and tests each one at its minimum version and the latest (matrix in [Support](https://urieldomingezm.github.io/nexus-dialogs/en/soporte.html), output of [`compat/matriz.json`](compat/matriz.json)).
+- Vue 3.3+ with `nexus-dialogs/vue`. React 18+ with `nexus-dialogs/react`. Angular 16+ with `nexus-dialogs/angular`. CI installs and tests each one at its minimum version and the latest (matrix in [Support](https://dialogs.nexusdev.tech/en/soporte.html), output of [`compat/matriz.json`](compat/matriz.json)).
 - Node 18 or later (tested on 18, 20, 22 and 24). SSR: importing doesn’t touch the DOM; dialogs open only in the browser.
 
 ## 14. Development
@@ -1071,6 +1071,6 @@ npm run compat:check  # the compatibility matrix matches package.json and docs/s
 npm run bench         # repeatable sizes, timings and memory (docs/rendimiento.md)
 ```
 
-Complete start-to-finish examples (employee hiring, fortnight close, importing employees): [`examples/`](examples/). Sizes and timings: [Performance](https://urieldomingezm.github.io/nexus-dialogs/en/rendimiento.html).
+Complete start-to-finish examples (employee hiring, fortnight close, importing employees): [`examples/`](examples/). Sizes and timings: [Performance](https://dialogs.nexusdev.tech/en/rendimiento.html).
 
 Want to contribute? Read [`CONTRIBUTING.md`](CONTRIBUTING.md). See the [CHANGELOG](CHANGELOG.md).

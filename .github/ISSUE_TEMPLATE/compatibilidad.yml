@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Revisa antes la [matriz de compatibilidad](https://urieldomingezm.github.io/nexus-dialogs/soporte.html). Si tu versión está por debajo del mínimo, no es un error, pero cuéntalo: ayuda a decidir si vale la pena bajar el mínimo.
+        Revisa antes la [matriz de compatibilidad](https://dialogs.nexusdev.tech/soporte.html). Si tu versión está por debajo del mínimo, no es un error, pero cuéntalo: ayuda a decidir si vale la pena bajar el mínimo.
   - type: input
     id: version
     attributes:

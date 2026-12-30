@@ -37,7 +37,7 @@ Each level can only import from the same level or a lower one. An automated test
 | CSP (styles with and without nonce) and Trusted Types | Automated in Chromium |
 | Memory leaks (300 dialogs, forms and toasts) | Automated in Chromium |
 | Export without formula injection | Automated, with local LibreOffice; **Excel: not tested** |
-| Screen readers (NVDA, JAWS, VoiceOver, TalkBack) | **Pending**: see [Accessibility](https://urieldomingezm.github.io/nexus-dialogs/en/accesibilidad.html) |
+| Screen readers (NVDA, JAWS, VoiceOver, TalkBack) | **Pending**: see [Accessibility](https://dialogs.nexusdev.tech/en/accesibilidad.html) |
 | Use in production applications | **To be validated**: the library is being tested inside Nexus; there is no public real-world case yet |
 
 If you use it in production and find something, [tell us](https://github.com/urieldomingezm/nexus-dialogs/issues): that is the information we lack the most.
@@ -47,4 +47,4 @@ If you use it in production and find something, [tell us](https://github.com/uri
 - Do you only need to confirm and notify? Install and use the core; the rest is not loaded.
 - Does your system capture data? Add `forms` and, if you are in Mexico, `mx`.
 - Is it an HR system? `rrhh` brings the templates (hiring, termination, vacation, leave, sick leave, expenses, evaluation, training and position change) on top of `forms`.
-- Already using SweetAlert2? `swal` lets you migrate gradually; see the [migration guide](https://urieldomingezm.github.io/nexus-dialogs/en/migracion.html) and its behavior differences.
+- Already using SweetAlert2? `swal` lets you migrate gradually; see the [migration guide](https://dialogs.nexusdev.tech/en/migracion.html) and its behavior differences.

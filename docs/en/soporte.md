@@ -53,7 +53,7 @@ Types are included and checked with `@arethetypeswrong` on every change. Importi
 
 - **From 1.0 (today).** Only a major version breaks. Whatever is going to be removed is marked as deprecated a minor version earlier. You can use `^1.0.0`.
 - **Before (0.x).** A minor version could bring breaking changes; they appear in the CHANGELOG under "Breaking changes".
-- **What counts as breaking:** removing or renaming a public export, changing what a function returns ([contracts](https://urieldomingezm.github.io/nexus-dialogs/en/contratos.html)), changing a default value that alters the result and raising the minimum of a browser or framework.
+- **What counts as breaking:** removing or renaming a public export, changing what a function returns ([contracts](https://dialogs.nexusdev.tech/en/contratos.html)), changing a default value that alters the result and raising the minimum of a browser or framework.
 - **What does not count:** the exact look within what the button standard and accessibility ask for, bug and security fixes, and what is not in the public API.
 - **How it is watched:** `npm run api:check` fails if the public API changes without updating its report, and `test/tipos/contratos.ts` pins what each function returns.
 
@@ -73,8 +73,8 @@ What is not promised: a fixed release calendar, support for browsers outside the
 
 ## Use in production
 
-This library was born for internal company systems and has been tested in real use: its SweetAlert2 adapter runs in a production web application for recruiter tracking, where it replaced SweetAlert2 without changing the screens' code. It is **one internal, unnamed case**: there is still no public external case to back it up, and that is why the [limitations](https://urieldomingezm.github.io/nexus-dialogs/en/limitaciones.html) say so.
+This library was born for internal company systems and has been tested in real use: its SweetAlert2 adapter runs in a production web application for recruiter tracking, where it replaced SweetAlert2 without changing the screens' code. It is **one internal, unnamed case**: there is still no public external case to back it up, and that is why the [limitations](https://dialogs.nexusdev.tech/en/limitaciones.html) say so.
 
 If you use it in a project, even if everything went well, tell us with ["I tried it in my project"](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=adopcion.yml): which dialogs you use, in what kind of application (no sensitive data) and how it went. Each real case is added here, with your permission.
 
-Meanwhile, what backs stability can be checked: unit tests with coverage thresholds, tests in three browsers, axe in every theme, memory leaks, CSP and Trusted Types, and the [complete examples](https://github.com/urieldomingezm/nexus-dialogs/tree/main/examples) running on every change. Size and performance numbers are repeated with `npm run bench` ([Performance](https://urieldomingezm.github.io/nexus-dialogs/en/rendimiento.html)).
+Meanwhile, what backs stability can be checked: unit tests with coverage thresholds, tests in three browsers, axe in every theme, memory leaks, CSP and Trusted Types, and the [complete examples](https://github.com/urieldomingezm/nexus-dialogs/tree/main/examples) running on every change. Size and performance numbers are repeated with `npm run bench` ([Performance](https://dialogs.nexusdev.tech/en/rendimiento.html)).

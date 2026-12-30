@@ -88,4 +88,4 @@ configure({ lang: 'pt' }) // or configure({ lang: pageLanguage() }) to follow <h
 
 ## What is promised
 
-`use`, `unuse`, `plugins`, the shape of `Plugin` (`name`, `install`, `beforeOpen`, `afterOpen`, `afterClose`), `registerField`, `CustomControl`, `registerLanguage` and `labelsFor` are public API: changing them counts as a breaking change and `npm run api:check` watches it ([Versioning and migrations](https://urieldomingezm.github.io/nexus-dialogs/en/versiones.html)).
+`use`, `unuse`, `plugins`, the shape of `Plugin` (`name`, `install`, `beforeOpen`, `afterOpen`, `afterClose`), `registerField`, `CustomControl`, `registerLanguage` and `labelsFor` are public API: changing them counts as a breaking change and `npm run api:check` watches it ([Versioning and migrations](https://dialogs.nexusdev.tech/en/versiones.html)).

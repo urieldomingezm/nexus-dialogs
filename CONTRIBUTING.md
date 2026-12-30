@@ -2,14 +2,14 @@
 
 Gracias por querer ayudar. Esta guía es corta a propósito: lo que necesitas para abrir un issue o un PR que se pueda revisar rápido.
 
-Una sola persona mantiene la librería, así que las respuestas son de buena fe y sin calendario fijo ([qué esperar](https://urieldomingezm.github.io/nexus-dialogs/soporte.html)). Un caso mínimo que reproduzca el problema acelera todo.
+Una sola persona mantiene la librería, así que las respuestas son de buena fe y sin calendario fijo ([qué esperar](https://dialogs.nexusdev.tech/soporte.html)). Un caso mínimo que reproduzca el problema acelera todo.
 
 ## Antes de empezar
 
 | Quiero… | Qué hacer |
 |---|---|
 | Reportar un error | [Reportar un error](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=error.yml), con versión, navegador y código mínimo |
-| Avisar que algo no funciona en mi navegador, framework o Node | [Incompatibilidad](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=compatibilidad.yml): sirve para corregir la [matriz de compatibilidad](https://urieldomingezm.github.io/nexus-dialogs/soporte.html) |
+| Avisar que algo no funciona en mi navegador, framework o Node | [Incompatibilidad](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=compatibilidad.yml): sirve para corregir la [matriz de compatibilidad](https://dialogs.nexusdev.tech/soporte.html) |
 | Contar cómo me fue usándola | [Lo probé en mi proyecto](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=adopcion.yml); hoy es lo que más ayuda |
 | Reportar un problema con lector de pantalla | [Lector de pantalla](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=lector-de-pantalla.yml); la accesibilidad va antes que las funciones nuevas |
 | Proponer una mejora | [Mejora](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=mejora.yml) **antes** de escribir código, para acordar el enfoque |
@@ -43,7 +43,7 @@ npm run compat:check                 # si tocaste versiones mínimas o soporte
 ## Reglas del proyecto
 
 - **Los límites de tamaño no se suben.** `npm run size` falla si un bundle crece. Si te pasas, optimiza el código (separa lo que no todos usan en su propia subruta, quita duplicados) en vez de aumentar el límite en `scripts/tamano.mjs`.
-- **Capas.** El núcleo no importa de la UI avanzada, ni esta de la capa de empresa ([arquitectura](https://urieldomingezm.github.io/nexus-dialogs/arquitectura.html)). `test/unit/capas.test.ts` lo comprueba.
+- **Capas.** El núcleo no importa de la UI avanzada, ni esta de la capa de empresa ([arquitectura](https://dialogs.nexusdev.tech/arquitectura.html)). `test/unit/capas.test.ts` lo comprueba.
 - **API pública.** Quitar, renombrar o cambiar lo que devuelve una exportación rompe la compatibilidad. Si cambia a propósito, corre `npm run build && npm run api` y anótalo en el CHANGELOG bajo «Cambios que rompen», con cómo migrar.
 - **Accesibilidad primero.** Teclado completo, foco que vuelve a su sitio, roles correctos y contraste. Toda pantalla nueva pasa axe (WCAG 2.2 AA) en tema claro y oscuro.
 - **Sin dependencias en producción.** La librería no tiene ninguna y así se queda.

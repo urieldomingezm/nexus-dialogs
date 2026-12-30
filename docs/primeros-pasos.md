@@ -8,7 +8,7 @@ Cinco minutos: instalar, abrir tu primer diálogo y resolver tres casos de todos
 npm i nexus-dialogs
 ```
 
-Sin bundler, con un `<script>` desde un CDN, también sirve: ver la [guía](https://urieldomingezm.github.io/nexus-dialogs/guia.html#1-instalación).
+Sin bundler, con un `<script>` desde un CDN, también sirve: ver la [guía](https://dialogs.nexusdev.tech/guia.html#1-instalación).
 
 ## 2. Tu primer diálogo: confirmar una operación
 
@@ -87,11 +87,11 @@ El usuario elige el archivo, se relacionan las columnas solas por nombre y se re
 
 | Si necesitas… | Ve a |
 |---|---|
-| Recetas de todos los días (borrar, sin guardar, sesión, aprobar) | [Guía: recetas](https://urieldomingezm.github.io/nexus-dialogs/guia.html#3-recetas-lo-de-todos-los-días-en-una-línea) |
-| Más campos, columnas y asistentes | [Guía: formularios](https://urieldomingezm.github.io/nexus-dialogs/guia.html#6-formularios) y [asistentes](https://urieldomingezm.github.io/nexus-dialogs/guia.html#7-asistentes-wizard) |
-| Pestañas, tablas y seguimiento por etapas | [Guía: tablas, pestañas y seguimiento](https://urieldomingezm.github.io/nexus-dialogs/guia.html#elegir-de-una-tabla) |
-| Vue, React o Angular | [Guía: Vue 3](https://urieldomingezm.github.io/nexus-dialogs/guia.html#vue-3), [React](https://urieldomingezm.github.io/nexus-dialogs/guia.html#react) y [Angular](https://urieldomingezm.github.io/nexus-dialogs/guia.html#angular) |
-| Plantillas de RR. HH. y validadores de México (RFC, CURP, NSS, CLABE) | [Guía: plantillas de RR. HH.](https://urieldomingezm.github.io/nexus-dialogs/guia.html#plantillas-de-rr-hh) y [validadores](https://urieldomingezm.github.io/nexus-dialogs/guia.html#9-validadores-de-méxico) |
-| Cambiar desde SweetAlert2 | [Migrar](https://urieldomingezm.github.io/nexus-dialogs/migracion.html) |
-| Probar todo en vivo | [Ejemplos](https://urieldomingezm.github.io/nexus-dialogs/ejemplos.html) |
-| Qué garantiza cada módulo y qué no hace | [Limitaciones y garantías](https://urieldomingezm.github.io/nexus-dialogs/limitaciones.html#garantías-por-módulo) |
+| Recetas de todos los días (borrar, sin guardar, sesión, aprobar) | [Guía: recetas](https://dialogs.nexusdev.tech/guia.html#3-recetas-lo-de-todos-los-días-en-una-línea) |
+| Más campos, columnas y asistentes | [Guía: formularios](https://dialogs.nexusdev.tech/guia.html#6-formularios) y [asistentes](https://dialogs.nexusdev.tech/guia.html#7-asistentes-wizard) |
+| Pestañas, tablas y seguimiento por etapas | [Guía: tablas, pestañas y seguimiento](https://dialogs.nexusdev.tech/guia.html#elegir-de-una-tabla) |
+| Vue, React o Angular | [Guía: Vue 3](https://dialogs.nexusdev.tech/guia.html#vue-3), [React](https://dialogs.nexusdev.tech/guia.html#react) y [Angular](https://dialogs.nexusdev.tech/guia.html#angular) |
+| Plantillas de RR. HH. y validadores de México (RFC, CURP, NSS, CLABE) | [Guía: plantillas de RR. HH.](https://dialogs.nexusdev.tech/guia.html#plantillas-de-rr-hh) y [validadores](https://dialogs.nexusdev.tech/guia.html#9-validadores-de-méxico) |
+| Cambiar desde SweetAlert2 | [Migrar](https://dialogs.nexusdev.tech/migracion.html) |
+| Probar todo en vivo | [Ejemplos](https://dialogs.nexusdev.tech/ejemplos.html) |
+| Qué garantiza cada módulo y qué no hace | [Limitaciones y garantías](https://dialogs.nexusdev.tech/limitaciones.html#garantías-por-módulo) |

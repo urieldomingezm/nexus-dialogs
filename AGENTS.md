@@ -18,7 +18,7 @@ if (r.confirmed) toast.success('Deleted')
 ```
 
 - Import only the subpath you need: `nexus-dialogs/forms`, `/toast`, `/tabs`, `/timeline`, `/themes`, `/patterns`, `/mx`, `/table`, `/import`, `/vue`, `/react`, `/angular`.
-- Read the current API before writing code and never invent methods or options: https://urieldomingezm.github.io/nexus-dialogs/en/api (index for assistants: https://urieldomingezm.github.io/nexus-dialogs/llms.txt, full text: https://urieldomingezm.github.io/nexus-dialogs/llms-full.txt).
+- Read the current API before writing code and never invent methods or options: https://dialogs.nexusdev.tech/en/api (index for assistants: https://dialogs.nexusdev.tech/llms.txt, full text: https://dialogs.nexusdev.tech/llms-full.txt).
 - Texts are inserted as text. Only the `html` option is interpreted; pass `configure({ sanitize })` if you use it with untrusted content.
 - Accessibility targets WCAG 2.2 AA with automated tests; it is not certified.
 

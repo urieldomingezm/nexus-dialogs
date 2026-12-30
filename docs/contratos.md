@@ -1,4 +1,4 @@
-Qué devuelve cada función pública y por qué. Las firmas están fijadas con el compilador (`test/tipos/contratos.ts`): si cambia lo que devuelve una función, `npm run typecheck` falla y el cambio hay que anunciarlo como «cambio que rompe» (ver [limitaciones y versiones](https://urieldomingezm.github.io/nexus-dialogs/limitaciones.html)).
+Qué devuelve cada función pública y por qué. Las firmas están fijadas con el compilador (`test/tipos/contratos.ts`): si cambia lo que devuelve una función, `npm run typecheck` falla y el cambio hay que anunciarlo como «cambio que rompe» (ver [limitaciones y versiones](https://dialogs.nexusdev.tech/limitaciones.html)).
 
 ## La regla: tres familias
 

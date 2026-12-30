@@ -53,7 +53,7 @@ Los tipos se incluyen y se revisan con `@arethetypeswrong` en cada cambio. Impor
 
 - **Desde la 1.0 (hoy).** Solo una versión mayor rompe. Lo que se vaya a quitar se marca como obsoleto una versión menor antes. Puedes usar `^1.0.0`.
 - **Antes (0.x).** Una versión menor podía traer cambios que rompen; aparecen en el CHANGELOG bajo «Cambios que rompen».
-- **Qué cuenta como romper:** quitar o renombrar una exportación pública, cambiar lo que devuelve una función ([contratos](https://urieldomingezm.github.io/nexus-dialogs/contratos.html)), cambiar un valor por omisión que altera el resultado y subir el mínimo de un navegador o de un framework.
+- **Qué cuenta como romper:** quitar o renombrar una exportación pública, cambiar lo que devuelve una función ([contratos](https://dialogs.nexusdev.tech/contratos.html)), cambiar un valor por omisión que altera el resultado y subir el mínimo de un navegador o de un framework.
 - **Qué no cuenta:** el aspecto exacto dentro de lo que pide el estándar de botones y la accesibilidad, correcciones de errores y de seguridad, y lo que no está en la API pública.
 - **Cómo se vigila:** `npm run api:check` falla si la API pública cambia sin actualizar su reporte, y `test/tipos/contratos.ts` fija lo que devuelve cada función.
 
@@ -73,8 +73,8 @@ Lo que no se promete: un calendario fijo de versiones, soporte para navegadores 
 
 ## Uso en producción
 
-Esta librería nació para sistemas internos de empresa y se ha probado en uso real: su adaptador de SweetAlert2 corre en una aplicación web de producción de seguimiento de reclutadores, donde sustituyó a SweetAlert2 sin cambiar el código de las pantallas. Es **un caso interno y sin nombre**: todavía no hay un caso externo público que lo respalde, y por eso las [limitaciones](https://urieldomingezm.github.io/nexus-dialogs/limitaciones.html) lo dicen así.
+Esta librería nació para sistemas internos de empresa y se ha probado en uso real: su adaptador de SweetAlert2 corre en una aplicación web de producción de seguimiento de reclutadores, donde sustituyó a SweetAlert2 sin cambiar el código de las pantallas. Es **un caso interno y sin nombre**: todavía no hay un caso externo público que lo respalde, y por eso las [limitaciones](https://dialogs.nexusdev.tech/limitaciones.html) lo dicen así.
 
 Si la usas en un proyecto, aunque todo haya salido bien, cuéntalo con [«Lo probé en mi proyecto»](https://github.com/urieldomingezm/nexus-dialogs/issues/new?template=adopcion.yml): qué diálogos usas, en qué tipo de aplicación (sin datos sensibles) y cómo te fue. Cada caso real se suma aquí, con tu permiso.
 
-Mientras tanto, lo que respalda la estabilidad se puede comprobar: pruebas unitarias con umbrales de cobertura, pruebas en tres navegadores, axe en cada tema, fugas de memoria, CSP y Trusted Types, y los [ejemplos completos](https://github.com/urieldomingezm/nexus-dialogs/tree/main/examples) ejecutándose en cada cambio. Los números de tamaño y rendimiento se repiten con `npm run bench` ([Rendimiento](https://urieldomingezm.github.io/nexus-dialogs/rendimiento.html)).
+Mientras tanto, lo que respalda la estabilidad se puede comprobar: pruebas unitarias con umbrales de cobertura, pruebas en tres navegadores, axe en cada tema, fugas de memoria, CSP y Trusted Types, y los [ejemplos completos](https://github.com/urieldomingezm/nexus-dialogs/tree/main/examples) ejecutándose en cada cambio. Los números de tamaño y rendimiento se repiten con `npm run bench` ([Rendimiento](https://dialogs.nexusdev.tech/rendimiento.html)).

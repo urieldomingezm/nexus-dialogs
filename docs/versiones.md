@@ -1,4 +1,4 @@
-Cómo se numeran las versiones, cómo leer el CHANGELOG y qué hacer antes y después de actualizar. La política completa y lo que se soporta está en [Soporte](https://urieldomingezm.github.io/nexus-dialogs/soporte.html); aquí va la parte práctica.
+Cómo se numeran las versiones, cómo leer el CHANGELOG y qué hacer antes y después de actualizar. La política completa y lo que se soporta está en [Soporte](https://dialogs.nexusdev.tech/soporte.html); aquí va la parte práctica.
 
 ## Cómo se numeran las versiones
 
@@ -10,7 +10,7 @@ Se sigue [versionado semántico](https://semver.org/lang/es/) (`mayor.menor.parc
 | **Menor** | `1.0.x` → `1.1.0` | Solo agrega. (Hasta la `0.x`, una menor podía romper) |
 | **Mayor** | `1.x` → `2.0` | Puede romper. Lo que se quite se avisó como obsoleto una versión menor antes |
 
-Qué cuenta como «romper» (quitar o renombrar una exportación pública, cambiar lo que devuelve una función, cambiar un valor por omisión que altera el resultado o subir el mínimo de un navegador) está en [Soporte](https://urieldomingezm.github.io/nexus-dialogs/soporte.html#versiones).
+Qué cuenta como «romper» (quitar o renombrar una exportación pública, cambiar lo que devuelve una función, cambiar un valor por omisión que altera el resultado o subir el mínimo de un navegador) está en [Soporte](https://dialogs.nexusdev.tech/soporte.html#versiones).
 
 ## Cómo leer el CHANGELOG
 
@@ -32,7 +32,7 @@ Cada versión del [CHANGELOG](https://github.com/urieldomingezm/nexus-dialogs/bl
 ## Qué se vigila para no romperte
 
 - `npm run api:check` falla si la API pública cambia sin actualizar su reporte, así que un cambio en las exportaciones nunca pasa en silencio.
-- `test/tipos/contratos.ts` fija lo que devuelve cada función ([Contratos](https://urieldomingezm.github.io/nexus-dialogs/contratos.html)).
+- `test/tipos/contratos.ts` fija lo que devuelve cada función ([Contratos](https://dialogs.nexusdev.tech/contratos.html)).
 - Cada versión se prueba en Chromium, Firefox y WebKit, y el paquete publicado se instala y se usa desde Node, Vite y webpack antes de salir.
 
 ## Migraciones conocidas
@@ -42,7 +42,7 @@ Cada versión del [CHANGELOG](https://github.com/urieldomingezm/nexus-dialogs/bl
 | `0.5.x` | `1.0.0` | Nada rompe: la `1.0.0` solo fija la API pública y el versionado semántico | Actualiza y corre tus pruebas |
 | `0.4.x` | `0.5.0` | `strictHtml` es `true` por omisión: el `html` en cadena se muestra como texto | Con contenido propio, `configure({ strictHtml: false })`. Con contenido de fuera, `configure({ sanitize: (h) => DOMPurify.sanitize(h) })`. Los `Node` y los textos no cambian |
 
-Las migraciones nuevas se agregan aquí cuando salen. Para venir desde SweetAlert2 hay una guía aparte: [Migrar de SweetAlert2](https://urieldomingezm.github.io/nexus-dialogs/migracion.html).
+Las migraciones nuevas se agregan aquí cuando salen. Para venir desde SweetAlert2 hay una guía aparte: [Migrar de SweetAlert2](https://dialogs.nexusdev.tech/migracion.html).
 
 ## Cuando algo se va a quitar
 

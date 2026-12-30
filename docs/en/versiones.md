@@ -1,4 +1,4 @@
-How versions are numbered, how to read the CHANGELOG and what to do before and after upgrading. The full policy and what is supported is in [Support](https://urieldomingezm.github.io/nexus-dialogs/en/soporte.html); this is the practical part.
+How versions are numbered, how to read the CHANGELOG and what to do before and after upgrading. The full policy and what is supported is in [Support](https://dialogs.nexusdev.tech/en/soporte.html); this is the practical part.
 
 ## How versions are numbered
 
@@ -10,7 +10,7 @@ How versions are numbered, how to read the CHANGELOG and what to do before and a
 | **Minor** | `1.0.x` → `1.1.0` | It only adds. (Up to `0.x`, a minor could break) |
 | **Major** | `1.x` → `2.0` | May break. Whatever is removed was announced as deprecated a minor version earlier |
 
-What counts as "breaking" (removing or renaming a public export, changing what a function returns, changing a default value that alters the result, or raising a browser minimum) is in [Support](https://urieldomingezm.github.io/nexus-dialogs/en/soporte.html#versions).
+What counts as "breaking" (removing or renaming a public export, changing what a function returns, changing a default value that alters the result, or raising a browser minimum) is in [Support](https://dialogs.nexusdev.tech/en/soporte.html#versions).
 
 ## How to read the CHANGELOG
 
@@ -32,7 +32,7 @@ Each version in the [CHANGELOG](https://github.com/urieldomingezm/nexus-dialogs/
 ## What is watched so it doesn't break you
 
 - `npm run api:check` fails if the public API changes without updating its report, so a change in the exports never goes unnoticed.
-- `test/tipos/contratos.ts` pins what each function returns ([Contracts](https://urieldomingezm.github.io/nexus-dialogs/en/contratos.html)).
+- `test/tipos/contratos.ts` pins what each function returns ([Contracts](https://dialogs.nexusdev.tech/en/contratos.html)).
 - Each version is tested in Chromium, Firefox and WebKit, and the published package is installed and used from Node, Vite and webpack before release.
 
 ## Known migrations
@@ -42,7 +42,7 @@ Each version in the [CHANGELOG](https://github.com/urieldomingezm/nexus-dialogs/
 | `0.5.x` | `1.0.0` | Nothing breaks: `1.0.0` only fixes the public API and semantic versioning | Upgrade and run your tests |
 | `0.4.x` | `0.5.0` | `strictHtml` is `true` by default: string `html` is shown as text | With your own content, `configure({ strictHtml: false })`. With outside content, `configure({ sanitize: (h) => DOMPurify.sanitize(h) })`. `Node`s and plain texts don't change |
 
-New migrations are added here as they come out. For coming from SweetAlert2 there is a separate guide: [Migrate from SweetAlert2](https://urieldomingezm.github.io/nexus-dialogs/en/migracion.html).
+New migrations are added here as they come out. For coming from SweetAlert2 there is a separate guide: [Migrate from SweetAlert2](https://dialogs.nexusdev.tech/en/migracion.html).
 
 ## When something is going to be removed
 

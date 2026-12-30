@@ -16,7 +16,7 @@ const REPO = 'https://github.com/urieldomingezm/nexus-dialogs'
 const NPM = 'https://www.npmjs.com/package/nexus-dialogs'
 // Dirección pública del sitio (GitHub Pages). Se usa para las etiquetas Open Graph, el sitemap y el canónico;
 // cámbiala con la variable SITE_URL si el sitio vive en otro dominio.
-const SITE = (process.env.SITE_URL || 'https://urieldomingezm.github.io/nexus-dialogs').replace(/\/$/, '')
+const SITE = (process.env.SITE_URL || 'https://dialogs.nexusdev.tech').replace(/\/$/, '')
 const leer = (ruta) => readFileSync(new URL(ruta, import.meta.url), 'utf8')
 const pkg = JSON.parse(leer('../package.json'))
 

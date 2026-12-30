@@ -4,7 +4,7 @@
   "description": "Modals, alerts, confirmations, forms, wizards, toasts and drawers built on the native <dialog>: accessible, isolated with Shadow DOM, promise-based and dependency-free.",
   "license": "MIT",
   "author": "Angel Uriel Domínguez Medina (DevMedina) (https://devmedina.is-a.dev/)",
-  "homepage": "https://github.com/urieldomingezm/nexus-dialogs#readme",
+  "homepage": "https://dialogs.nexusdev.tech/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/urieldomingezm/nexus-dialogs.git"

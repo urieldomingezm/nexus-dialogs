@@ -108,7 +108,7 @@ No equivalent: `Swal.version`.
 
 - **Buttons**: the order is always Cancel, Deny, Confirm. A confirmation whose button says "delete" or "remove" becomes a danger one, with focus on Cancel.
 - **Shadow DOM**: `document.getElementById` doesn't see the content; use `Swal.getHtmlContainer().querySelector(…)`.
-- **String `html`**: comes out as text by default (since 0.5.0); see [Security](https://urieldomingezm.github.io/nexus-dialogs/en/seguridad.html).
+- **String `html`**: comes out as text by default (since 0.5.0); see [Security](https://dialogs.nexusdev.tech/en/seguridad.html).
 - **Language**: default texts follow the configured language.
 
-Migration guide with runnable examples: [Migrate from SweetAlert2](https://urieldomingezm.github.io/nexus-dialogs/en/migracion.html).
+Migration guide with runnable examples: [Migrate from SweetAlert2](https://dialogs.nexusdev.tech/en/migracion.html).

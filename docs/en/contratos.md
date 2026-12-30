@@ -1,4 +1,4 @@
-What each public function returns and why. The signatures are pinned by the compiler (`test/tipos/contratos.ts`): if what a function returns changes, `npm run typecheck` fails and the change must be announced as a "breaking change" (see [limitations and versions](https://urieldomingezm.github.io/nexus-dialogs/en/limitaciones.html)).
+What each public function returns and why. The signatures are pinned by the compiler (`test/tipos/contratos.ts`): if what a function returns changes, `npm run typecheck` fails and the change must be announced as a "breaking change" (see [limitations and versions](https://dialogs.nexusdev.tech/en/limitaciones.html)).
 
 ## The rule: three families
 

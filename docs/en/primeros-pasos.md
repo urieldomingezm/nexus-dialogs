@@ -8,7 +8,7 @@ Five minutes: install, open your first dialog and solve three everyday cases. Yo
 npm i nexus-dialogs
 ```
 
-Without a bundler, with a `<script>` from a CDN, also works: see the [guide](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#1-install).
+Without a bundler, with a `<script>` from a CDN, also works: see the [guide](https://dialogs.nexusdev.tech/en/guia.html#1-install).
 
 ## 2. Your first dialog: confirm an operation
 
@@ -87,11 +87,11 @@ The user picks the file, columns are matched by name automatically and the numbe
 
 | If you need… | Go to |
 |---|---|
-| Everyday recipes (delete, unsaved changes, session, approve) | [Guide: recipes](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#3-recipes-everyday-things-in-one-line) |
-| More fields, columns and wizards | [Guide: forms](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#6-forms) and [wizards](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#7-wizards) |
-| Tabs, tables and step-by-step tracking | [Guide: tables, tabs and tracking](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#choose-from-a-table) |
-| Vue, React or Angular | [Guide: Vue 3](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#vue-3), [React](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#react) and [Angular](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#angular) |
-| HR templates and Mexican validators (RFC, CURP, NSS, CLABE) | [Guide: HR templates](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#hr-templates) and [validators](https://urieldomingezm.github.io/nexus-dialogs/en/guia.html#9-mexican-validators) |
-| Switching from SweetAlert2 | [Migrate](https://urieldomingezm.github.io/nexus-dialogs/en/migracion.html) |
-| Try everything live | [Examples](https://urieldomingezm.github.io/nexus-dialogs/en/ejemplos.html) |
-| What each module guarantees and what it does not do | [Limitations and guarantees](https://urieldomingezm.github.io/nexus-dialogs/en/limitaciones.html#guarantees-by-module) |
+| Everyday recipes (delete, unsaved changes, session, approve) | [Guide: recipes](https://dialogs.nexusdev.tech/en/guia.html#3-recipes-everyday-things-in-one-line) |
+| More fields, columns and wizards | [Guide: forms](https://dialogs.nexusdev.tech/en/guia.html#6-forms) and [wizards](https://dialogs.nexusdev.tech/en/guia.html#7-wizards) |
+| Tabs, tables and step-by-step tracking | [Guide: tables, tabs and tracking](https://dialogs.nexusdev.tech/en/guia.html#choose-from-a-table) |
+| Vue, React or Angular | [Guide: Vue 3](https://dialogs.nexusdev.tech/en/guia.html#vue-3), [React](https://dialogs.nexusdev.tech/en/guia.html#react) and [Angular](https://dialogs.nexusdev.tech/en/guia.html#angular) |
+| HR templates and Mexican validators (RFC, CURP, NSS, CLABE) | [Guide: HR templates](https://dialogs.nexusdev.tech/en/guia.html#hr-templates) and [validators](https://dialogs.nexusdev.tech/en/guia.html#9-mexican-validators) |
+| Switching from SweetAlert2 | [Migrate](https://dialogs.nexusdev.tech/en/migracion.html) |
+| Try everything live | [Examples](https://dialogs.nexusdev.tech/en/ejemplos.html) |
+| What each module guarantees and what it does not do | [Limitations and guarantees](https://dialogs.nexusdev.tech/en/limitaciones.html#guarantees-by-module) |
