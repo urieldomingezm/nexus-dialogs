@@ -258,6 +258,9 @@
       ],
       "rrhh": [
         "./dist/rrhh.d.ts"
+      ],
+      "validation": [
+        "./dist/validation.d.ts"
       ]
     }
   },
