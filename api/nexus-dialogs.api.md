@@ -535,6 +535,21 @@ type ToastType = 'success' | 'error' | 'warning' | 'info' | 'loading' | 'default
 function update(id: string, cambios: ToastOptions): void;
 ```
 
+## `nexus-dialogs/validation`
+
+```ts
+function validation(o?: ValidationOptions): () => void;
+
+interface ValidationOptions {
+    root?: Document | HTMLElement;
+    lang?: string;
+    scheme?: Scheme;
+    messages?: Partial<Record<ValidationReason | 'choose' | 'check' | 'file' | 'email' | 'url', string>>;
+}
+
+type ValidationReason = 'valueMissing' | 'typeMismatch' | 'patternMismatch' | 'tooShort' | 'tooLong' | 'rangeUnderflow' | 'rangeOverflow' | 'stepMismatch' | 'badInput';
+```
+
 ## `nexus-dialogs/themes`
 
 ```ts
@@ -1764,6 +1779,8 @@ interface UnsavedChangesOptions {
 function unuse(name: string): boolean;
 
 function use(plugin: Plugin): boolean;
+
+function validation(o?: ValidationOptions): () => void;
 
 const version: string;
 

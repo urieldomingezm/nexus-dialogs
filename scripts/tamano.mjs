@@ -14,6 +14,7 @@ const LIMITES = {
   'nexus-dialogs.all': Infinity,
   forms: 25.5,
   toast: 6.8,
+  validation: 4,
   themes: Infinity,
   patterns: 7,
   mx: 1.3,

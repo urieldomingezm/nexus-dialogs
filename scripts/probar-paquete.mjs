@@ -24,6 +24,7 @@ const ENTRADAS = [
   'nexus-dialogs',
   'nexus-dialogs/forms',
   'nexus-dialogs/toast',
+  'nexus-dialogs/validation',
   'nexus-dialogs/themes',
   'nexus-dialogs/patterns',
   'nexus-dialogs/mx',

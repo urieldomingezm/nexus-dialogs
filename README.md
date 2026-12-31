@@ -526,6 +526,19 @@ const r = await form({
 - `money`: muestra `$ 12,500.50 MXN` al salir del campo, teclado numérico en celular, devuelve `number`. Cambia `currency` y `locale` si hace falta.
 - `rfc`, `curp`, `nss`, `clabe`, `postal`: ver [Validadores de México](#9-validadores-de-méxico).
 
+### Avisos de validación del navegador
+
+Los globitos grises del navegador («Selecciona un elemento de la lista») se ven distintos en cada equipo. `validation()` los reemplaza por un aviso propio en **cualquier formulario de la página**, esté o no dentro de un diálogo, sin cambiar el HTML: siguen mandando `required`, `type`, `pattern`, `min` y `setCustomValidity`.
+
+```ts
+import { validation } from 'nexus-dialogs/validation'
+
+const quitar = validation()
+validation({ messages: { valueMissing: 'No olvides este dato.' } })
+```
+
+Llámalo una vez al arrancar. Debajo de cada campo con error sale lo que le falta, todos quedan marcados (`aria-invalid`), el foco va al primero y cada aviso se quita al corregir. El mensaje de un campo se cambia con `data-msg="…"`; el color y la tipografía siguen las variables `--nd-*`. Los formularios de `form()` ya traen sus propios mensajes.
+
 ### Campos avanzados
 
 Cinco tipos más, con teclado, lector de pantalla y validación incluidos:

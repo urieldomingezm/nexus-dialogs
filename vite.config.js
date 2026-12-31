@@ -12,7 +12,7 @@ const src = (f) => fileURLToPath(new URL(`./src/${f}`, import.meta.url))
 const ALIAS = { 'nexus-dialogs/toast': src('toast.ts'), 'nexus-dialogs/forms': src('forms.ts'), 'nexus-dialogs': src('index.ts') }
 // El sitio de documentación y las páginas de prueba usan todas las rutas desde el código fuente.
 const ALIAS_TODAS = Object.fromEntries([
-  ...['patterns', 'mx', 'themes', 'import', 'table', 'tabs', 'timeline', 'locales', 'sepomex', 'rrhh', 'swal'].map((m) => [
+  ...['validation', 'patterns', 'mx', 'themes', 'import', 'table', 'tabs', 'timeline', 'locales', 'sepomex', 'rrhh', 'swal'].map((m) => [
     `nexus-dialogs/${m}`,
     src(`${m}.ts`),
   ]),
@@ -26,6 +26,7 @@ const LIBS = {
   all: { entry: 'src/global.ts', name: 'NexusDialogs', fileName: 'nexus-dialogs.all', formats: ['es', 'iife'], external: [] },
   forms: { entry: 'src/forms.ts', name: 'NexusDialogsForms', fileName: 'forms', formats: ['es', 'cjs'], external: ['nexus-dialogs'] },
   toast: { entry: 'src/toast.ts', name: 'NexusDialogsToast', fileName: 'toast', formats: ['es', 'cjs'], external: ['nexus-dialogs'] },
+  validation: { entry: 'src/validation.ts', name: 'NexusDialogsValidation', fileName: 'validation', formats: ['es', 'cjs'], external: [] },
   themes: { entry: 'src/themes.ts', name: 'NexusDialogsThemes', fileName: 'themes', formats: ['es', 'umd'], external: [] },
   patterns: {
     entry: 'src/patterns.ts',
