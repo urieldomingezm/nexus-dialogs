@@ -528,6 +528,19 @@ const r = await form({
 - `money`: shows `$ 12,500.50 MXN` on leaving the field, a numeric keyboard on mobile, returns `number`. Change `currency` and `locale` if needed.
 - `rfc`, `curp`, `nss`, `clabe`, `postal`: see [Mexican validators](#9-mexican-validators).
 
+### Browser validation messages
+
+The browser's own bubbles ("Please select an item in the list") look different on every device. `validation()` replaces them with a styled message in **any form on the page**, inside a dialog or not, without changing the HTML: `required`, `type`, `pattern`, `min` and `setCustomValidity` still rule.
+
+```ts
+import { validation } from 'nexus-dialogs/validation'
+
+const quitar = validation()
+validation({ messages: { valueMissing: 'Do not forget this one.' } })
+```
+
+Call it once on startup. The message shows on the first invalid field, every invalid field is marked (`aria-invalid`) and it goes away once fixed. Change a field's message with `data-msg="…"`; colors and font follow the `--nd-*` variables. Forms built with `form()` already bring their own messages.
+
 ### Advanced fields
 
 Five more types, with keyboard, screen reader and validation included:

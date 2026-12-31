@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 ## [Sin publicar]
 
+### Agregado
+
+- `nexus-dialogs/validation`: `validation()` reemplaza los globitos de validación del navegador por un aviso propio en cualquier formulario de la página (dentro o fuera de un diálogo), con mensajes en español e inglés.
+
 ## [1.1.1] - 2026-11-14
 
 ### Agregado

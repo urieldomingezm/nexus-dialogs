@@ -5,8 +5,22 @@ import { toast } from './toast'
 import { themes, fromBootstrap, applyTheme } from './themes'
 import * as patterns from './patterns'
 import * as mx from './mx'
+import { validation } from './validation'
 
-const NexusDialogs = { ...core, ...patterns, ...mx, form, wizard, formFromJSON, formatPhone, toast, themes, fromBootstrap, applyTheme }
+const NexusDialogs = {
+  ...core,
+  ...patterns,
+  ...mx,
+  form,
+  wizard,
+  formFromJSON,
+  formatPhone,
+  toast,
+  themes,
+  fromBootstrap,
+  applyTheme,
+  validation,
+}
 
 declare global {
   interface Window {
@@ -15,7 +29,7 @@ declare global {
 }
 if (typeof window !== 'undefined') window.NexusDialogs = NexusDialogs
 
-export { form, wizard, formFromJSON, formatPhone, toast, themes, fromBootstrap, applyTheme }
+export { form, wizard, formFromJSON, formatPhone, toast, themes, fromBootstrap, applyTheme, validation }
 export * from './index'
 export * from './patterns'
 export * from './mx'
