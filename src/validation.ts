@@ -71,15 +71,34 @@ const TEXTOS = {
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 
-const BURBUJA =
+// flex-basis 100%: en un contenedor que envuelve, el aviso ocupa su propio renglón.
+const AVISO =
   VARS +
   `
-:host{all:initial;position:fixed;inset:auto;margin:0;padding:0;border:0;background:transparent;overflow:visible;z-index:2147483647;font:500 14px/1.4 var(--_font)}
-.b{display:flex;gap:8px;align-items:flex-start;box-sizing:border-box;max-width:min(320px,calc(100vw - 16px));padding:9px 12px;background:var(--_bg);color:var(--_fg);
-  border:1px solid var(--_error);border-radius:var(--_control-radius);box-shadow:var(--_shadow)}
+:host{all:initial;display:block;flex-basis:100%;margin:5px 0 0;font:600 13px/1.4 var(--_font);text-align:start}
+.b{display:flex;gap:6px;align-items:flex-start;color:var(--_error)}
 .i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--_error);color:#fff;font:700 12px/18px var(--_font);text-align:center}
 `
 const MARCA = '[data-nd-invalid]{outline:2px solid var(--nd-error,#d92d20)!important;outline-offset:1px}'
+
+/**
+ * Después de qué elemento va el aviso: después del campo, pero sin meterlo como una columna o celda más
+ * cuando el campo está en una fila flex o en una rejilla (p. ej. con un prefijo o un botón al lado).
+ */
+function lugar(el: Control): HTMLElement {
+  const envoltura = el.closest('label')
+  let a: HTMLElement = envoltura ?? el
+  // Casillas y radios llevan su texto al lado, en un <label> aparte.
+  if (!envoltura && (el.type === 'checkbox' || el.type === 'radio') && el.labels?.[0]?.parentElement === el.parentElement) a = el.labels[0]
+  while (a.parentElement && !a.parentElement.matches('form,dialog,body,fieldset')) {
+    const e = getComputedStyle(a.parentElement)
+    const enFila =
+      (e.display.includes('flex') && !e.flexDirection.startsWith('column') && !e.flexWrap.startsWith('wrap')) || e.display.includes('grid')
+    if (!enFila) break
+    a = a.parentElement
+  }
+  return a
+}
 
 /** Activa los avisos propios. Devuelve la función que los quita. */
 export function validation(o: ValidationOptions = {}): () => void {
@@ -88,9 +107,10 @@ export function validation(o: ValidationOptions = {}): () => void {
   const idioma = (o.lang ?? document.documentElement.lang ?? '').startsWith('en') ? 'en' : 'es'
   const textos = { ...TEXTOS[idioma], ...o.messages }
 
-  const marcados = new Map<Control, string | null>()
+  /** Cada campo con error: su aviso (los radios de un grupo comparten uno) y lo que tenía en aria-describedby. */
+  const marcados = new Map<Control, { aviso: HTMLElement | null; antes: string | null }>()
   let pendientes: Control[] = []
-  let abierto: { el: Control; host: HTMLElement; observador: MutationObserver } | null = null
+  let observador: MutationObserver | null = null
 
   const mensaje = (el: Control): string => {
     if (el.dataset.msg) return el.dataset.msg
@@ -114,121 +134,100 @@ export function validation(o: ValidationOptions = {}): () => void {
     return v.badInput ? textos.badInput : el.validationMessage
   }
 
-  /** Un campo escondido (archivo o casilla con diseño propio) se señala en su etiqueta. */
-  const ancla = (el: Control): HTMLElement => {
-    const r = el.getBoundingClientRect()
-    return r.width > 2 && r.height > 2 ? el : ((el.labels?.[0] ?? el.parentElement ?? el) as HTMLElement)
+  const texto = (aviso: HTMLElement, t: string) => {
+    const caja = aviso.shadowRoot!.querySelector('.t')!
+    if (caja.textContent !== t) caja.textContent = t
   }
 
-  const colocar = () => {
-    if (!abierto) return
-    const r = ancla(abierto.el).getBoundingClientRect()
-    const s = abierto.host.style
-    const ancho = abierto.host.offsetWidth
-    const alto = abierto.host.offsetHeight
-    const abajo = r.bottom + 6 + alto <= innerHeight || r.top < alto + 6
-    s.left = `${Math.max(8, Math.min(r.left, innerWidth - ancho - 8))}px`
-    s.top = `${abajo ? r.bottom + 6 : r.top - alto - 6}px`
-  }
-
-  const cerrar = () => {
-    if (!abierto) return
-    abierto.observador.disconnect()
-    abierto.host.remove()
-    removeEventListener('scroll', colocar, true)
-    removeEventListener('resize', colocar)
-    abierto = null
+  const crearAviso = (el: Control): HTMLElement => {
+    const host = h('div', { id: uid('nd-v'), 'data-nexus-validation': true, 'data-scheme': o.scheme ?? 'light' })
+    const sombra = host.attachShadow({ mode: 'open' })
+    adopt(sombra, AVISO)
+    sombra.appendChild(h('div', { class: 'b' }, h('span', { class: 'i', 'aria-hidden': 'true' }, '!'), h('span', { class: 't' })))
+    lugar(el).after(host)
+    return host
   }
 
   const desmarcar = (el: Control) => {
-    if (!marcados.has(el)) return
-    const antes = marcados.get(el)
+    const m = marcados.get(el)
+    if (!m) return
     marcados.delete(el)
+    m.aviso?.remove()
     el.removeAttribute('data-nd-invalid')
     el.removeAttribute('aria-invalid')
-    if (antes) el.setAttribute('aria-describedby', antes)
+    if (m.antes) el.setAttribute('aria-describedby', m.antes)
     else el.removeAttribute('aria-describedby')
-  }
-
-  const mostrar = (el: Control) => {
-    cerrar()
-    const id = uid('nd-v')
-    const host = h('div', { 'data-nexus-validation': true, 'data-scheme': o.scheme ?? 'light' })
-    const sombra = host.attachShadow({ mode: 'open' })
-    adopt(sombra, BURBUJA)
-    sombra.appendChild(h('div', { class: 'b', role: 'alert' }, h('span', { class: 'i', 'aria-hidden': 'true' }, '!'), mensaje(el)))
-    // El lector de pantalla necesita el texto en el mismo árbol que el campo.
-    host.appendChild(h('span', { id, hidden: true }, mensaje(el)))
-    // Dentro de un <dialog> modal, lo de afuera queda inerte y detrás.
-    ;(el.closest('dialog') ?? document.body).appendChild(host)
-    // popover lo sube a la capa superior: ningún overflow ni transform del sitio lo recorta.
-    if (typeof host.showPopover === 'function') {
-      host.setAttribute('popover', 'manual')
-      host.showPopover()
-    }
-    const antes = marcados.get(el)
-    el.setAttribute('aria-describedby', antes ? `${antes} ${id}` : id)
-    const observador = new MutationObserver(() => !el.isConnected && cerrar())
-    observador.observe(document.body, { childList: true, subtree: true })
-    abierto = { el, host, observador }
-    addEventListener('scroll', colocar, true)
-    addEventListener('resize', colocar)
-    colocar()
+    if (!marcados.size) observador?.disconnect()
   }
 
   const marcar = (el: Control) => {
-    if (!marcados.has(el)) marcados.set(el, el.getAttribute('aria-describedby'))
-    el.setAttribute('data-nd-invalid', '')
-    el.setAttribute('aria-invalid', 'true')
+    let m = marcados.get(el)
+    if (!m) {
+      const delGrupo = el.type === 'radio' && [...marcados.keys()].some((x) => x.name === el.name && x.form === el.form)
+      m = { aviso: delGrupo ? null : crearAviso(el), antes: el.getAttribute('aria-describedby') }
+      marcados.set(el, m)
+      el.setAttribute('data-nd-invalid', '')
+      el.setAttribute('aria-invalid', 'true')
+      if (m.aviso) el.setAttribute('aria-describedby', m.antes ? `${m.antes} ${m.aviso.id}` : m.aviso.id)
+    }
+    if (m.aviso) texto(m.aviso, mensaje(el))
+  }
+
+  /** Si la página quita el campo (un v-if, por ejemplo), su aviso se va con él. */
+  const vigilar = () => {
+    observador ??= new MutationObserver(() => {
+      for (const el of [...marcados.keys()]) if (!el.isConnected) desmarcar(el)
+    })
+    observador.observe(document.body, { childList: true, subtree: true })
   }
 
   const alInvalidar = (e: Event) => {
     const el = e.target as Control
     if (!el.validity) return
     e.preventDefault()
-    marcar(el)
     pendientes.push(el)
-    // El navegador avisa campo por campo; al terminar, el aviso va en el primero.
+    // El navegador avisa campo por campo; los avisos se ponen al terminar.
     if (pendientes.length === 1)
       setTimeout(() => {
-        const primero = pendientes[0]
+        const campos = pendientes.filter((c) => c.isConnected)
         pendientes = []
-        if (!primero?.isConnected) return
+        if (!campos.length) return
+        for (const c of [...marcados.keys()]) if (c.validity.valid) desmarcar(c)
+        campos.forEach(marcar)
+        vigilar()
         // Al cancelar el globito, el navegador tampoco mueve el foco: se hace aquí.
-        ancla(primero).scrollIntoView({ block: 'nearest' })
+        const primero = campos[0]
         primero.focus({ preventScroll: true })
-        mostrar(primero)
+        ;(marcados.get(primero)?.aviso ?? primero).scrollIntoView({ block: 'nearest' })
       })
   }
 
   const alCambiar = (e: Event) => {
     const el = e.target as Control
-    if (abierto?.el === el) cerrar()
-    if (!marcados.has(el)) return
+    if (!el.validity) return
     // En un grupo de radios, elegir uno corrige a todos.
-    for (const m of marcados.keys()) if (m === el || (m.name && m.name === el.name)) m.validity.valid && desmarcar(m)
+    for (const [c, m] of [...marcados]) {
+      if (c !== el && !(el.type === 'radio' && c.name === el.name && c.form === el.form)) continue
+      if (c.validity.valid) desmarcar(c)
+      else if (m.aviso) texto(m.aviso, mensaje(c))
+    }
   }
-  const alSalir = (e: Event) => abierto?.el === e.target && cerrar()
-  const alReiniciar = (e: Event) => {
-    cerrar()
+  const limpiar = (e: Event) => {
     for (const el of [...marcados.keys()]) if (el.form === e.target) desmarcar(el)
   }
-  const alTeclear = (e: Event) => (e as KeyboardEvent).key === 'Escape' && cerrar()
 
   adopt(document, MARCA)
   const escuchas: [string, (e: Event) => unknown][] = [
     ['invalid', alInvalidar],
     ['input', alCambiar],
     ['change', alCambiar],
-    ['focusout', alSalir],
-    ['reset', alReiniciar],
-    ['keydown', alTeclear],
+    ['submit', limpiar],
+    ['reset', limpiar],
   ]
   for (const [tipo, f] of escuchas) root.addEventListener(tipo, f, true)
 
   return () => {
     for (const [tipo, f] of escuchas) root.removeEventListener(tipo, f, true)
-    cerrar()
     for (const el of [...marcados.keys()]) desmarcar(el)
     pendientes = []
   }

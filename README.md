@@ -537,7 +537,7 @@ const quitar = validation()
 validation({ messages: { valueMissing: 'No olvides este dato.' } })
 ```
 
-Llámalo una vez al arrancar. El aviso sale en el primer campo con error, todos quedan marcados (`aria-invalid`) y se quita al corregir. El mensaje de un campo se cambia con `data-msg="…"`; el color y la tipografía siguen las variables `--nd-*`. Los formularios de `form()` ya traen sus propios mensajes.
+Llámalo una vez al arrancar. Debajo de cada campo con error sale lo que le falta, todos quedan marcados (`aria-invalid`), el foco va al primero y cada aviso se quita al corregir. El mensaje de un campo se cambia con `data-msg="…"`; el color y la tipografía siguen las variables `--nd-*`. Los formularios de `form()` ya traen sus propios mensajes.
 
 ### Campos avanzados
 

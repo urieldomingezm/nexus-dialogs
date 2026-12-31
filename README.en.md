@@ -539,7 +539,7 @@ const quitar = validation()
 validation({ messages: { valueMissing: 'Do not forget this one.' } })
 ```
 
-Call it once on startup. The message shows on the first invalid field, every invalid field is marked (`aria-invalid`) and it goes away once fixed. Change a field's message with `data-msg="…"`; colors and font follow the `--nd-*` variables. Forms built with `form()` already bring their own messages.
+Call it once on startup. Each invalid field gets its message right below it and is marked (`aria-invalid`), focus moves to the first one, and each message goes away once fixed. Change a field's message with `data-msg="…"`; colors and font follow the `--nd-*` variables. Forms built with `form()` already bring their own messages.
 
 ### Advanced fields
 

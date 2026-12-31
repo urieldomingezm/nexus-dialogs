@@ -11,7 +11,10 @@ const montar = (html: string) => {
   document.body.innerHTML = `<form>${html}</form>`
   return document.querySelector('form')!
 }
-const aviso = () => document.querySelector('[data-nexus-validation]')?.shadowRoot?.querySelector('.b')?.textContent?.slice(1)
+const avisos = () => [...document.querySelectorAll('[data-nexus-validation]')].map((a) => a.shadowRoot!.querySelector('.t')!.textContent)
+/** El aviso que va justo después de un campo. */
+const aviso = (despues = document.querySelector('[data-nd-invalid]')) =>
+  despues?.nextElementSibling?.shadowRoot?.querySelector('.t')?.textContent
 const pausa = () => new Promise((r) => setTimeout(r, 5))
 /** happy-dom no dispara `invalid` como los navegadores en todos los casos: se dispara a mano. */
 const invalidar = async (...els: Element[]) => {
@@ -22,14 +25,14 @@ const invalidar = async (...els: Element[]) => {
 }
 
 describe('validation', () => {
-  it('cancela el globito, muestra un solo aviso y marca todos los campos', async () => {
+  it('cancela el globito, pone un aviso bajo cada campo y los marca', async () => {
     const f = montar('<input name="a" required><input name="b" required>')
     quitar = validation({ lang: 'es' })
     const [a, b] = f.querySelectorAll('input')
     const eventos = await invalidar(a, b)
     expect(eventos.every((e) => e.defaultPrevented)).toBe(true)
-    expect(document.querySelectorAll('[data-nexus-validation]')).toHaveLength(1)
-    expect(aviso()).toBe('Completa este campo.')
+    expect(avisos()).toEqual(['Completa este campo.', 'Completa este campo.'])
+    expect(a.nextElementSibling?.hasAttribute('data-nexus-validation')).toBe(true)
     expect(document.activeElement).toBe(a)
     expect(a.getAttribute('aria-invalid')).toBe('true')
     expect(b.getAttribute('aria-invalid')).toBe('true')
@@ -42,11 +45,11 @@ describe('validation', () => {
     quitar = validation({ lang: 'es' })
     const [s, c, t] = [...f.children]
     await invalidar(s)
-    expect(aviso()).toBe('Elige una opción.')
+    expect(aviso(s)).toBe('Elige una opción.')
     await invalidar(c)
-    expect(aviso()).toBe('Marca esta casilla para continuar.')
+    expect(aviso(c)).toBe('Marca esta casilla para continuar.')
     await invalidar(t)
-    expect(aviso()).toBe('Falta el folio.')
+    expect(aviso(t)).toBe('Falta el folio.')
   })
 
   it('al corregir se quita el aviso y se restaura aria-describedby', async () => {
@@ -57,7 +60,7 @@ describe('validation', () => {
     expect(a.getAttribute('aria-describedby')).toMatch(/^ayuda nd-v/)
     a.value = 'listo'
     a.dispatchEvent(new Event('input', { bubbles: true }))
-    expect(aviso()).toBeUndefined()
+    expect(avisos()).toEqual([])
     expect(a.hasAttribute('aria-invalid')).toBe(false)
     expect(a.getAttribute('aria-describedby')).toBe('ayuda')
   })
@@ -75,5 +78,15 @@ describe('validation', () => {
     a.addEventListener('invalid', (e) => espia(e.defaultPrevented))
     await invalidar(a)
     expect(espia).toHaveBeenCalledWith(false)
+  })
+  it('en una fila flex el aviso va después de la fila, y los radios comparten uno', async () => {
+    const f = montar(
+      '<div style="display:flex"><span>$</span><input required></div><input type="radio" name="r" required><input type="radio" name="r">',
+    )
+    quitar = validation({ lang: 'es' })
+    const [monto, r1, r2] = f.querySelectorAll('input')
+    await invalidar(monto, r1, r2)
+    expect(f.querySelector('div + [data-nexus-validation]')).toBeTruthy()
+    expect(avisos()).toHaveLength(2)
   })
 })
